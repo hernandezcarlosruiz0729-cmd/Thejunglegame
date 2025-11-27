@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Jungle - Historia</title>
+    <link rel="icon" type="image/png" href="../images/jeroglifico.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/estiloshistoria.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark fixed-top">
+        <div class="container-fluid d-flex justify-content-start align-items-center">
+            <button class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <a class="navbar-brand" href="#">🌴 The Jungle</a>
+            <div class="collapse navbar-collapse" id="menuNavegacion">
+                <ul class="navbar-nav ms-3 text-start">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="personajes.html">Personajes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mecanicas.html">Mecánicas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN HISTORIA PRINCIPAL -->
+    <section class="historia-seccion text-white">
+        <div class="overlay"></div>
+        <div class="container text-center historia-texto">
+            <h1 class="titulo">🌿 Historia de The Jungle 🌿</h1>
+            <p class="intro mt-4">
+                Un pequeño personaje llamado John ha quedado atrapado en una densa y peligrosa selva tras un accidente de avión que cambió su destino por completo. Sin recursos, sin aliados y rodeado de un entorno hostil, su objetivo principal no es la exploración, sino la pura supervivencia y la búsqueda desesperada de una salida. A lo largo de su travesía, deberá enfrentarse a un gorila que pondrá a prueba su resistencia física y mental.
+            </p>
+            <p class="mt-3">
+                Armado únicamente con su pistola y su agilidad, John deberá racionar sus balas y usar el entorno a su favor para mantenerse con vida. Cada paso que da lo acerca tanto a la libertad como al peligro. 
+            </p>
+            <p class="mt-3">
+                Cada paso en la jungla te lleva más cerca de la verdad… y de algo que nunca debió despertar.
+                La selva vive, respira y recuerda. Solo los valientes que entienden su lenguaje podrán sobrevivir a sus pruebas.
+            </p>
+
+            <!-- 🔥 Imagen del avión -->
+            <div class="imagen-avion mt-5">
+                <img src="../images/avionaccidentado.png" alt="Avión accidentado" class="avion-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- IMAGEN CINEMÁTICA -->
+    <section class="historia-imagen">
+        <div class="overlay"></div>
+        <div class="historia-imagen-texto text-center text-white">
+            <h2>"El corazón de la Jungla late con fuerza..."</h2>
+        </div>
+    </section>
+
+    <!-- SECCIÓN FINAL -->
+    <section class="historia-final text-center text-white">
+        <div class="container">
+            <h2>¿Podrás descubrir el origen de la jungla?</h2>
+            <p>
+                Tu viaje apenas comienza. Los secretos esperan bajo la niebla, los templos y las raíces de la tierra.
+                The Jungle no solo es un lugar... es una prueba.
+            </p>
+            <button class="btn btn-explorar" id="btnExplorar">Explorar Escenarios</button>
+
+            <!-- CARRUSEL DE ESCENARIOS -->
+            <div id="carouselEscenarios" class="carousel slide mt-5 d-none" data-bs-ride="carousel">
+                <div class="carousel-inner rounded-4 shadow-lg">
+                    <div class="carousel-item active">
+                        <img src="../images/Escenarionivel1.jpeg" class="d-block w-100" alt="Escenario Principal">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Escenario Nivel 1</h5>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="../images/Escenario2nivel.jpeg" class="d-block w-100" alt="Escenario Secundario">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Escenario Nivel 2</h5>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="../images/Escenarionivel3.jpeg" class="d-block w-100" alt="Escenario Tercero">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Escenario Nivel 3</h5>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselEscenarios" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselEscenarios" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-deluxe text-white text-center py-4">
+        <div class="container">
+            <h5>Desarrollado por Equipo 3</h5>
+            <div class="social-icons my-3">
+                <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#"><i class="fab fa-twitter fa-2x"></i></a>
+                <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#"><i class="fab fa-youtube fa-2x"></i></a>
+            </div>
+            <p>&copy; 2025 The Jungle. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mostrar el carrusel al hacer clic
+        document.getElementById("btnExplorar").addEventListener("click", () => {
+            const carrusel = document.getElementById("carouselEscenarios");
+            carrusel.classList.remove("d-none");
+
+            const carousel = new bootstrap.Carousel(carrusel, {
+                interval: 3000,
+                ride: 'carousel'
+            });
+
+            carrusel.scrollIntoView({ behavior: "smooth" });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('.historia-texto').classList.add('visible');
+    document.querySelector('.imagen-avion').classList.add('visible');
+});
+
+    </script>
+</body>
+</html>

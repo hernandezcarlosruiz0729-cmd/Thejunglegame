@@ -1,0 +1,237 @@
+<!-- NUEVA ESTRUCTURA GAMER — VERSION MEJORADA SIN TOCAR NAVBAR NI ESTILOS PRINCIPALES -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>The Jungle - Galería</title>
+    <link rel="icon" type="image/png" href="../images/galeria.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/estilosgaleria.css">
+
+    <!-- Estilos locales para la nueva estructura (sin romper tu estilo pixel 2D) -->
+    <style>
+      /* Hero estilo "pantalla de selección" */
+      .galeria-hero {
+        padding-top:130px;
+        text-align:center;
+        padding-bottom:40px;
+      }
+      .galeria-hero h1 {
+        font-family: 'Press Start 2P', cursive;
+        font-size:2rem;
+        text-shadow:0 0 12px #00ffbf;
+      }
+      .galeria-hero p {
+        max-width:720px;
+        margin:auto;
+      }
+
+      /* Nueva estructura: tarjetas arcade */
+      .arcade-card {
+        border:4px solid #00ffbf;
+        border-radius:14px;
+        overflow:hidden;
+        background:#0b0c10;
+        box-shadow:0 0 22px #00ffbf60;
+        transition:transform .25s ease, box-shadow .25s ease;
+      }
+      .arcade-card:hover{
+        transform:scale(1.05);
+        box-shadow:0 0 35px #00ffbf;
+      }
+      .arcade-thumb{
+        width:100%;
+        height:210px;
+        object-fit:cover;
+        image-rendering:pixelated;
+      }
+      .arcade-info{
+        padding:14px;
+        font-family:'Press Start 2P';
+        font-size:0.85rem;
+        color:white;
+        text-align:center;
+      }
+
+      /* Lightbox simple */
+      .lightbox-back {
+        position:fixed; inset:0;
+        background:rgba(0,0,0,.85);
+        display:none;
+        align-items:center;
+        justify-content:center;
+        z-index:2000;
+      }
+      .lightbox-box{
+        max-width:900px; width:calc(100% - 40px);
+        padding:12px;
+        border:5px solid #00ffbf;
+        background:#000;
+        border-radius:12px;
+        text-align:center;
+      }
+      .lightbox-box img{
+        width:100%; height:auto; image-rendering:pixelated;
+      }
+      .lightbox-title{
+        color:white;
+        margin-top:10px;
+        font-family:'Press Start 2P';
+        font-size:0.9rem;
+      }
+      .lb-close{
+        color:white;
+        font-size:1.4rem;
+        margin-top:10px;
+        cursor:pointer;
+        display:inline-block;
+      }
+      /* Animación de aparición secuencial */
+      .arcade-card { opacity:0; transform:translateY(30px); animation: fadeUp .8s ease forwards; }
+      @keyframes fadeUp {
+        to { opacity:1; transform:translateY(0); }
+      }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR (NO MODIFICAR) -->
+    <nav class="navbar fixed-top">
+        <div class="container-fluid d-flex justify-content-start align-items-center">
+            <button class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <a class="navbar-brand" href="#">🌴 The Jungle</a>
+            <div class="collapse navbar-collapse" id="menuNavegacion">
+                <ul class="navbar-nav ms-3 text-start">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="historia.html">Historia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="personajes.html">Personajes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mecanicas.html">Mecánicas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- NUEVO HEADER TIPO PANTALLA GAMER -->
+    <section class="galeria-hero text-white">
+      <div class="container">
+        <h1>🎮 Galería — Selección de Arte</h1>
+        <p>Explora los elementos icónicos del mundo pixel del juego: armas, plataformas, enemigos y reliquias de la jungla.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN PRINCIPAL con tarjetas arcade -->
+    <section class="container mt-4">
+      <div class="row g-4">
+
+        <div class="col-md-4 col-sm-6">
+          <div class="arcade-card" data-src="../images/machinegun.png" data-title="Pixel Blaster">
+            <img src="../images/machinegun.png" class="arcade-thumb" alt="Pixel Blaster" />
+            <div class="arcade-info">Pixel Blaster</div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="arcade-card" data-src="../images/nubepixel.png" data-title="Nube Plataforma">
+            <img src="../images/nubepixel.png" class="arcade-thumb" alt="Nube Plataforma" />
+            <div class="arcade-info">Nube Plataforma</div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="arcade-card" data-src="../images/cubo.png" data-title="Ruinas de N’kura">
+            <img src="../images/cubo.png" class="arcade-thumb" alt="Ruinas de N’kura" />
+            <div class="arcade-info">Plataformas Increibles</div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="arcade-card" data-src="../images/cocoicon.jpg" data-title="Lluvia de Cocos">
+            <img src="../images/cocoicon.jpg" class="arcade-thumb" alt="Lluvia de Cocos" />
+            <div class="arcade-info">Lluvia de Cocos</div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="arcade-card" data-src="../images/troncoplataformaxd.png" data-title="Tronco Plataforma">
+            <img src="../images/troncoplataformaxd.png" class="arcade-thumb" alt="Tronco Plataforma" />
+            <div class="arcade-info">Tronco Plataforma</div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="arcade-card" data-src="../images/rocaobstaculo.png" data-title="Roca Obstáculo">
+            <img src="../images/rocaobstaculo.png" class="arcade-thumb" alt="Roca Obstáculo" />
+            <div class="arcade-info">Roca Obstáculo</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox-back" id="lb">
+      <div class="lightbox-box">
+        <img src="" id="lb-img" alt="" />
+        <div class="lightbox-title" id="lb-title"></div>
+        <div class="lb-close" id="lb-close">Cerrar ✖</div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN FINAL -->
+    <section class="galeria-final text-center text-white mt-5">
+        <div class="container">
+            <h2>✨ La jungla siempre esconde más</h2>
+            <p>Explora, descubre y vuelve. Siempre habrá algo nuevo acechando entre las hojas.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-deluxe text-white text-center py-4">
+        <div class="container">
+            <h5>Desarrollado por Equipo 3</h5>
+            <div class="social-icons my-3">
+                <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#"><i class="fab fa-twitter fa-2x"></i></a>
+                <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#"><i class="fab fa-youtube fa-2x"></i></a>
+            </div>
+            <p>&copy; 2025 The Jungle. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Animación secuencial
+      const arcadeCards = document.querySelectorAll('.arcade-card');
+      arcadeCards.forEach((card, index) => {
+        card.style.animationDelay = (index * 0.25) + 's';
+      });
+
+
+      const cards = document.querySelectorAll('.arcade-card');
+      const lb = document.getElementById('lb');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbClose = document.getElementById('lb-close');
+
+      cards.forEach(c =>{
+        c.addEventListener('click', ()=>{
+          lbImg.src = c.dataset.src;
+          lbTitle.textContent = c.dataset.title;
+          lb.style.display = 'flex';
+        });
+      });
+
+      lbClose.addEventListener('click', ()=> lb.style.display = 'none');
+      lb.addEventListener('click', (e)=>{ if(e.target === lb) lb.style.display='none'; });
+    </script>
+
+</body>
+</html>

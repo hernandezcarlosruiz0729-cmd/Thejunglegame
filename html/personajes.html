@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Jungle - Personajes</title>
+
+    <link rel="icon" type="image/png" href="../images/personajes.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilospersonajes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark fixed-top">
+        <div class="container-fluid d-flex justify-content-start align-items-center">
+            <button class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <a class="navbar-brand" href="#">🌴 The Jungle</a>
+
+            <div class="collapse navbar-collapse" id="menuNavegacion">
+                <ul class="navbar-nav ms-3 text-start">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="historia.html">Historia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mecanicas.html">Mecánicas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN PRINCIPAL -->
+    <section class="personajes-seccion text-white">
+        <div class="container text-center">
+            <h1 class="titulo">🌿 Personajes Principales 🌿</h1>
+            <p class="intro">Conoce a los habitantes de la jungla pixelada y sus habilidades únicas.</p>
+
+            <!-- GRID (SOLO 2 PERSONAJES) -->
+            <div class="row mt-5 justify-content-center">
+
+                <!-- PROTAGONISTA -->
+                <div class="col-md-4 mb-5">
+                    <div class="card-personaje" data-audio="prota">
+                        <img src="../images/Johnpersonajeprincipal.png" class="img-personaje" alt="Protagonista">
+                        <h3>Protagonista</h3>
+                        <p>Un aventurero valiente que se adentra en lo profundo de la jungla en busca de la reliquia perdida.</p>
+                    </div>
+                </div>
+
+                <!-- ENEMIGO -->
+                <div class="col-md-4 mb-5">
+                    <div class="card-personaje" data-audio="enemigo">
+                        <img src="../images/Ranaenemiga.png" class="img-personaje" alt="Enemigo">
+                        <h3>Enemigo</h3>
+                        <p>La amenaza principal de la selva, oculta entre las sombras y siempre al acecho.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-deluxe text-white text-center py-4">
+        <div class="container">
+            <h5>Desarrollado por Equipo 3</h5>
+            <div class="social-icons my-3">
+                <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#"><i class="fab fa-twitter fa-2x"></i></a>
+                <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#"><i class="fab fa-youtube fa-2x"></i></a>
+            </div>
+            <p>&copy; 2025 The Jungle. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AUDIOS -->
+    <audio id="audio-prota" src="../audio/vozjohn.mp3"></audio>
+    <audio id="audio-enemigo" src="../audio/frogsound.mp3"></audio>
+
+    <script>
+        // Mostrar animación inicial
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.personajes-seccion').classList.add('visible');
+        });
+
+        // Sistema de audios FIX
+        const audioProta = document.getElementById("audio-prota");
+        const audioEnemigo = document.getElementById("audio-enemigo");
+
+        document.querySelectorAll(".card-personaje").forEach(card => {
+            card.addEventListener("mouseenter", () => {
+                const tipo = card.getAttribute("data-audio");
+
+                if (tipo === "prota") {
+                    audioEnemigo.pause();
+                    audioProta.currentTime = 0;
+                    audioProta.play();
+                }
+
+                if (tipo === "enemigo") {
+                    audioProta.pause();
+                    audioEnemigo.currentTime = 0;
+                    audioEnemigo.play();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

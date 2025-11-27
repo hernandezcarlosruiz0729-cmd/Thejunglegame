@@ -1,0 +1,280 @@
+/* ============================================================
+   NAVBAR MODERNA (importada de historia.html)
+   ============================================================ */
+.navbar {
+    background: rgba(5, 10, 20, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 12px 40px;
+    transition: all 0.4s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    z-index: 1000;
+}
+.navbar:hover {
+    background: rgba(11, 12, 16, 0.95);
+}
+.navbar-brand {
+    color: #ffcc00 !important;
+    font-family: 'Press Start 2P', cursive;
+    text-shadow: 0 0 10px #ffcc00;
+    font-size: 1rem;
+}
+.navbar-nav .nav-link {
+    color: #fff;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 10px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 50%;
+    bottom: 0;
+    background: #ffcc00;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+.navbar-nav .nav-link:hover::after {
+    width: 80%;
+}
+.navbar-nav .nav-link:hover {
+    color: #ffcc00;
+    transform: scale(1.1);
+}
+
+/* ============================================================
+   CONFIGURACIÓN GENERAL
+   ============================================================ */
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(180deg, #030b0f, #061c22);
+    color: #fff;
+    overflow-x: hidden;
+    cursor: url('../images/cursor.png'), auto;
+}
+
+/* ============================================================
+   FONDO CON PARTÍCULAS
+   ============================================================ */
+.mecanicas-retro {
+    position: relative;
+    min-height: 100vh;
+    padding: 160px 20px 120px;
+    text-align: center;
+    background: url('../images/fondo-jungla.gif') center/cover fixed;
+    overflow: hidden;
+}
+.mecanicas-retro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(2px);
+}
+.mecanicas-retro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#00ffc855 2px, transparent 2px);
+    background-size: 80px 80px;
+    opacity: 0.4;
+    animation: particlesMove 20s linear infinite;
+}
+@keyframes particlesMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 150px 300px; }
+}
+
+.container {
+    position: relative;
+    z-index: 3;
+}
+
+/* ============================================================
+   TÍTULO PRINCIPAL
+   ============================================================ */
+.titulo-retro {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 2.3rem;
+    color: #00ffee;
+    text-shadow: 0 0 10px #00ffee;
+    animation: glowTitle 3s ease-in-out infinite;
+}
+@keyframes glowTitle {
+    0%, 100% { text-shadow: 0 0 10px #00ffee; }
+    50% { text-shadow: 0 0 20px #00ffee; }
+}
+.sub-retro {
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: fadeIn 2s forwards ease-out;
+    animation-delay: 1s;
+}
+@keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(15px); }
+}
+
+/* ============================================================
+   TARJETAS
+   ============================================================ */
+.retro-wrapper {
+    margin-top: 50px;
+    display: grid;
+    gap: 35px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.retro-card {
+    background: rgba(255,255,255,0.08);
+    padding: 30px 20px;
+    border-radius: 12px;
+    border: 2px solid #00ffeeaa;
+    box-shadow: 0 0 15px #00ffee33;
+    transition: transform .4s ease, box-shadow .4s ease, border-color .4s;
+    opacity: 0;
+    transform: translateY(40px);
+}
+.retro-card:hover {
+    transform: scale(1.08);
+    border-color: #00ffee;
+    box-shadow: 0 0 25px #00ffee88;
+}
+.retro-icon {
+    font-size: 2.6rem;
+    color: #00ffee;
+    text-shadow: 0 0 15px #00ffee;
+    margin-bottom: 12px;
+    transition: transform .4s ease;
+}
+.retro-card:hover .retro-icon {
+    transform: rotate(10deg) scale(1.12);
+}
+.retro-title {
+    font-family: 'Press Start 2P';
+    color: #00ffee;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+/* ============================================================
+   BOTÓN
+   ============================================================ */
+.btn-retro {
+    display: inline-block;
+    margin-top: 60px;
+    padding: 12px 25px;
+    border: 2px solid #00ffee;
+    color: #00ffee;
+    border-radius: 8px;
+    font-family: 'Press Start 2P';
+    text-decoration: none;
+    transition: all .3s ease;
+}
+.btn-retro:hover {
+    background: #00ffee;
+    color: #000;
+    box-shadow: 0 0 15px #00ffee;
+    transform: scale(1.06);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer-retro {
+    background: rgba(0,0,0,0.8);
+    border-top: 2px solid #00ffee;
+    text-shadow: 0 0 10px #00ffee;
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+@keyframes scrollReveal {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Iconos en imagen pixel art */
+.retro-icon img {
+    width: 65px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 8px #00ffee);
+    transition: transform .4s ease;
+}
+
+.retro-card:hover .retro-icon img {
+    transform: rotate(6deg) scale(1.15);
+}
+
+/* ==========================
+   RESPONSIVIDAD GLOBAL
+   ========================== */
+
+/* Tablets (pantallas medianas, max-width 992px) */
+@media (max-width: 992px) {
+    /* Navbar */
+    .navbar {
+        padding: 10px 20px;
+    }
+    .navbar-nav .nav-link {
+        font-size: 0.85rem;
+        margin: 0 6px;
+    }
+
+    /* Titulos y párrafos generales */
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+    p { font-size: 1rem; }
+
+    /* Botones */
+    .btn, .btn-primary, .btn-explorar {
+        font-size: 0.95rem;
+        padding: 10px 25px;
+    }
+
+    /* Imágenes y logos */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* Móviles (pantallas pequeñas, max-width 576px) */
+@media (max-width: 576px) {
+    /* Navbar */
+    .navbar {
+        padding: 8px 15px;
+    }
+    .navbar-nav .nav-link {
+        font-size: 0.8rem;
+        margin: 0 3px;
+    }
+
+    /* Titulos y párrafos generales */
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    p { font-size: 0.9rem; }
+
+    /* Botones */
+    .btn, .btn-primary, .btn-explorar {
+        font-size: 0.85rem;
+        padding: 8px 20px;
+    }
+
+    /* Ajuste específico de secciones */
+    .historia-seccion, .historia-imagen, .historia-final, #inicio, #descripcion {
+        padding: 50px 15px;
+    }
+
+    /* Carruseles y tarjetas */
+    .carousel-inner img, .punto-card {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
+
