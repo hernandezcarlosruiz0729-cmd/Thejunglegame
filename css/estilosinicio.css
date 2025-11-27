@@ -226,6 +226,42 @@ body {
 }
 
 /* ==========================
+   SECCIÓN TRÁILER
+   ========================== */
+#trailer {
+    background: url('../images/fondotrailer.jpg') no-repeat center center/cover;
+    position: relative;
+    padding: 60px 0;
+    color: #fff;
+}
+#trailer::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Capa semitransparente */
+    z-index: 1;
+}
+#trailer .container {
+    position: relative;
+    z-index: 2; /* Para que el video y texto estén encima de la capa */
+}
+#trailer h2 {
+    margin-bottom: 30px;
+    font-family: 'Press Start 2P', cursive;
+    text-shadow: 0 0 10px #ffcc00;
+}
+#trailer video {
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==========================
+   TARJETAS
+   ========================== */
+/* ==========================
    TARJETAS
    ========================== */
 .punto-card {
@@ -234,6 +270,13 @@ body {
     border-radius: 15px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+    opacity: 0;             /* Inicialmente invisible */
+    transform: translateY(30px);
+    
+}
+.punto-card.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 .punto-card:hover {
     transform: translateY(-10px) scale(1.05);
@@ -248,6 +291,7 @@ body {
     transform: scale(1.2);
     color: #ff4500;
 }
+
 
 /* ==========================
    SECCIÓN EQUIPO
@@ -429,4 +473,46 @@ body {
     .footer p {
         font-size: 0.7rem;
     }
+}
+
+/* ==========================
+   SECCIÓN EQUIPO
+   ========================== */
+#equipo {
+    background: url('../images/fondoequipo.jpg') no-repeat center center/cover;
+    position: relative;
+    padding: 80px 0;
+    color: #fff;
+}
+#equipo::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Capa semitransparente */
+    z-index: 1;
+}
+#equipo .container {
+    position: relative;
+    z-index: 2; /* Para que los textos e imágenes estén encima de la capa */
+}
+#equipo h2 {
+    margin-bottom: 40px;
+    font-family: 'Press Start 2P', cursive;
+    text-shadow: 0 0 10px #ffcc00;
+}
+#equipo img {
+    border: 3px solid #ffcc00;
+    transition: transform 0.3s ease;
+}
+#equipo img:hover {
+    transform: scale(1.1);
+}
+#equipo h5 {
+    color: #ffcc00;
+    font-family: 'Orbitron', sans-serif;
+}
+#equipo p {
+    color: #fff;
+    font-size: 0.85rem;
 }
